@@ -1,0 +1,48 @@
+import bpy
+
+def inspect_example_shader():
+    """
+    Lists all nodes in EXAMPLE_SHADER to see what we're working with.
+    """
+    material = bpy.data.materials.get("EXAMPLE_SHADER")
+    
+    if not material:
+        print("ERROR: EXAMPLE_SHADER not found!")
+        return
+    
+    if not material.use_nodes:
+        print("EXAMPLE_SHADER doesn't use nodes")
+        return
+    
+    print(f"{'='*60}")
+    print(f"Nodes in EXAMPLE_SHADER:")
+    print(f"{'='*60}")
+    
+    for node in material.node_tree.nodes:
+        print(f"\nNode Type: {node.type}")
+        print(f"  Name: {node.name}")
+        print(f"  Label: {node.label}")
+        print(f"  Location: {node.location}")
+        
+        if node.type == 'ATTRIBUTE':
+            print(f"  Attribute Name: {node.attribute_name}")
+            print(f"  Attribute Type: {node.attribute_type}")
+        elif node.type == 'MIX':
+            print(f"  Blend Type: {node.blend_type}")
+            print(f"  Data Type: {node.data_type}")
+        elif node.type == 'TEX_IMAGE':
+            if node.image:
+                print(f"  Image: {node.image.name}")
+    
+    print(f"\n{'='*60}")
+    print(f"Connections:")
+    print(f"{'='*60}")
+    
+    for link in material.node_tree.links:
+        print(f"{link.from_node.name}.{link.from_socket.name} → {link.to_node.name}.{link.to_socket.name}")
+    
+    print(f"\n{'='*60}")
+
+# Run the inspection
+if __name__ == "__main__":
+    inspect_example_shader()
